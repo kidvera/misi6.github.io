@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8fd3e8">
+<title>Damping Mission · GRAND FINAL: Misi Koki Cilik</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#1d4d3b;--leaf:#5fb36a;--orange:#f2802e;--od:#b95b17;--paper:#fffaf0;--line:#ead9b3;--ink:#2a2118;--soft:#6a5b49;--fd:'Baloo 2','Trebuchet MS',system-ui,sans-serif;--fb:'Nunito','Trebuchet MS',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;font:700 1.05rem/1.55 var(--fb);color:var(--ink);background:linear-gradient(180deg,#8fd3e8,#c9ecf4 45%,#fff1cf) fixed;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:620px;margin:0 auto 12px}
+.brand,.dots{background:rgba(255,250,240,.92);border-radius:999px;padding:6px 14px;font:800 .85rem var(--fd);letter-spacing:.06em;color:var(--forest)}
+.dots{display:flex;gap:5px;padding:9px 12px}.dots i{width:9px;height:9px;border-radius:50%;background:#e4d6b6;transition:.4s}.dots i.on{width:24px;background:var(--orange)}.dots i.done{background:var(--leaf)}
+main{max-width:620px;margin:0 auto}
+.card{background:var(--paper);border-radius:28px;padding:24px 20px;box-shadow:0 24px 40px -24px rgba(29,77,59,.6),0 0 0 4px rgba(255,255,255,.65)}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+h2{font:800 clamp(1.5rem,6vw,2rem)/1.1 var(--fd);color:var(--forest);margin:6px 0 8px;outline:0}
+p{margin:0 0 10px}
+.tag{display:inline-block;background:var(--forest);color:#fff6e1;font:700 .75rem var(--fd);letter-spacing:.14em;padding:3px 12px;border-radius:99px}
+.btn{min-height:54px;padding:10px 26px;border:0;border-radius:99px;font:800 1.2rem var(--fd);color:#3b1d05;background:linear-gradient(#ffd458,#ffb52e);box-shadow:0 5px 0 var(--od);cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--od)}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;font:700 .92rem var(--fb);cursor:pointer;padding:8px}
+.act{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.av{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 12px -8px #000;font-size:2rem}
+.lbl{font:700 .95rem var(--fd);color:var(--forest);display:block;margin-top:6px}
+.fb{min-height:1.5em;margin-top:10px;font-weight:800}.fb.ok,.fb.no,.fb.q{padding:10px 14px;border-radius:16px}.fb p:last-child{margin:0}
+.ok{background:#e3f4e0;color:var(--forest)}.no{background:#ffe9e5;color:#a02d22}.q{background:#fff1cf;color:#7a4a1d}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{padding:12px 16px;text-align:left;border:3px solid var(--line);border-radius:18px;background:#fff;font:800 1.05rem var(--fb);cursor:pointer;color:var(--ink)}
+.opt:disabled{opacity:.5;cursor:default}.opt.sel{border-color:var(--orange);background:#ffe2b8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:#e3f4e0;color:var(--forest);padding:5px 12px;border-radius:99px;font-weight:800;font-size:.88rem}.chip.w{background:#fff1cf;color:var(--od)}
+.center{text-align:center}.big{font-size:1.2rem}
+.pts{font:800 3rem/1 var(--fd);color:var(--od)}
+ul.l{padding-left:20px;margin:6px 0}ol.l{padding-left:22px}
+.beat{animation:pop .5s both}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.ck{margin:10px 0;padding:10px;background:#fff;border-radius:18px;border:3px solid var(--line)}
+.say{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 14px;margin:8px 0;font-weight:800}
+.stage{text-align:center;font-size:2.4rem;letter-spacing:4px;line-height:1.3}
+.stage span{display:inline-block;animation:bnc 1.2s ease-in-out infinite}@keyframes bnc{50%{transform:translateY(-8px)}}
+textarea{resize:vertical}
+.frin{display:flex;gap:10px;justify-content:center;align-items:center;margin:12px 0}.frin input{padding:8px;text-align:center;font:800 1.3rem var(--fd);border:3px solid var(--line);border-radius:14px;width:84px}
+.fr2{display:grid;gap:4px}.fr2 i{display:block;height:4px;background:var(--od);border-radius:3px}
+.rep{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}.rep th,.rep td{padding:6px 8px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
+.gls{display:inline-flex;align-items:flex-end;flex-wrap:wrap;gap:2px}.gl{position:relative;display:inline-block;width:32px;height:56px;border:3px solid #7aa7b8;border-top:0;border-radius:0 0 9px 9px;background:#eaf7fb;overflow:hidden}.gl i{position:absolute;left:0;right:0;bottom:0;background:#f4c15d}.gl::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0 calc(100%/var(--d) - 2px),rgba(0,0,0,.3) calc(100%/var(--d) - 2px) calc(100%/var(--d)))}
+.ing{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.shop{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;border:4px solid;border-radius:18px;margin:6px 0;font:800 1.05rem var(--fd);color:var(--ink)}.shop.big{font-size:1.4rem;padding:14px}.shop .lg{font-size:1.8rem}
+.pk{border:3px solid transparent;cursor:pointer;font:800 .88rem var(--fb)}.pk.on{border-color:var(--orange);background:#ffe2b8}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pcd{display:grid;gap:2px;justify-items:center;padding:10px;border:3px solid var(--line);border-radius:18px;background:#fff;font:800 1rem var(--fb);cursor:pointer;color:var(--ink)}.pcd.on{border-color:var(--orange);background:#ffe2b8}.pcd small{color:var(--soft)}
+.bad{color:#a02d22}.good{color:var(--forest)}
+.sc{display:block;width:100%;border:3px solid var(--line);border-radius:18px;padding:10px 14px;background:#fff;margin:8px 0;cursor:pointer;text-align:left;font:700 .95rem/1.45 var(--fb);color:var(--ink)}.sc.sel{border-color:var(--orange);background:#ffe2b8}.sc h3{margin:0 0 4px;font:800 1.1rem var(--fd);color:var(--forest)}.sc ul{margin:4px 0 0;padding-left:18px}
+.ordl{display:grid;gap:6px;margin:8px 0}.ordl div{display:flex;justify-content:space-between;gap:8px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 12px}
+.rh{font:800 1.05rem var(--fd);color:var(--forest);margin:14px 0 4px}
+@page{margin:12mm}
+@media print{body *{visibility:hidden}#card,#card *{visibility:visible}#card{position:absolute;left:0;top:0;width:100%}}
+.fi{width:100%;padding:10px 12px;font:800 1.2rem var(--fd);border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}.fi:focus,.ta:focus{outline:3px solid var(--orange)}
+.ta{width:100%;padding:10px 12px;font:700 1rem var(--fb);border:3px solid var(--line);border-radius:14px;color:var(--ink)}
+.lbl2{display:block;margin:10px 0 4px;font-weight:800}
+.nv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.nv button{flex:1;min-width:30%;padding:8px;border:3px solid var(--line);border-radius:14px;background:#fff;font:800 .85rem var(--fd);cursor:pointer;color:var(--forest)}.nv button.on{background:var(--forest);color:#fff}
+.cert{border:6px double var(--od);background:#fffdf5;padding:18px;text-align:center}.cert h2{font-size:1.7rem}.cn{font:800 1.6rem var(--fd);color:var(--od);margin:6px 0}
+.pr{padding:6px 0;border-bottom:2px dashed var(--line);font-size:.9rem}details{margin:8px 0}summary{font:800 1rem var(--fd);color:var(--forest);cursor:pointer;padding:6px 0}
+.as{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:2px solid var(--line);font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="top"><span class="brand">DAMPING MISSION</span><div class="dots" id="dots" role="img" aria-label="Langkah 1 dari 7"></div></div>
+<main id="app" aria-live="polite"></main>
+<noscript><p>Halaman ini membutuhkan JavaScript agar petualangannya bisa berjalan.</p></noscript>
+<script>
+(function(){'use strict';
+var $=function(s){return document.querySelector(s)};
+/* Kunci HTML 05 (hanya dibaca) dan kunci HTML 06 */
+var KEY='dampingMission:piknik-pecahan:v1',K5S='dampingMission:piknik-pecahan:toko:v1',K5R='dampingMission:piknik-pecahan:toko:hasil:v1';
+var KS='dampingMission:piknik-pecahan:tantangan:v1',KK='dampingMission:piknik-pecahan:tantangan:hasil:v1',OB='dampingMission:piknik-pecahan:outbox:v1';
+var mem={},st=(function(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return localStorage}catch(e){return{getItem:function(k){return mem[k]||null},setItem:function(k,v){mem[k]=String(v)},removeItem:function(k){delete mem[k]}}}})();
+function jget(k,d){try{var r=st.getItem(k);return r?JSON.parse(r):d}catch(e){return d}}
+function jset(k,v){try{st.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var R=jget(KEY,null),P=R&&R.participant,hasP=!!P;
+if(!P)P={nickname:'Petualang',code:'TANPA-KODE',avatarId:'penjelajah'};
+var AV={penjelajah:['#d9f0c9','🧭'],cermat:['#cdeee9','🔍'],gesit:['#ffe2b8','⚡'],ceria:['#ffd6d1','😄'],pintar:['#e5dcf7','💡'],berani:['#fff0b3','🦁']};
+function av(){var a=AV[P.avatarId]||AV.penjelajah;return'<span class="av" style="background:'+a[0]+'">'+a[1]+'</span>'}
+var WA='6285715766675',WAV='+62 857-1576-6675';
+var S,RES,I,bi=0;
+
+/* Pecahan (aritmetika pecahan eksak) */
+function g(a,b){return b?g(b,a%b):Math.abs(a)}
+function F(n,d){d=d||1;if(d<0){n=-n;d=-d}var k=g(n,d)||1;return{n:n/k,d:d/k}}
+function ad(a,b){return F(a.n*b.d+b.n*a.d,a.d*b.d)}
+function sb(a,b){return F(a.n*b.d-b.n*a.d,a.d*b.d)}
+function ml(a,b){return F(a.n*b.n,a.d*b.d)}
+function dv(a,b){return F(a.n*b.d,a.d*b.n)}
+function eqF(a,b){return a.n===b.n&&a.d===b.d}
+function fs(a){var w=Math.floor(a.n/a.d),r=a.n%a.d;return a.d===1?''+a.n:(w?w+' '+r+'/'+a.d:a.n+'/'+a.d)}
+function tag(t){return'<span class="tag">'+t+'</span>'}
+function setDots(s){var d=$('#dots');if(!d.children.length)d.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><i></i>';for(var i=0;i<7;i++)d.children[i].className=i<s?'done':(i===s?'on':'');d.setAttribute('aria-label','Langkah '+(s+1)+' dari 7')}
+function show(h,step){var n=Date.now();S.sec+=Math.min(300,(n-S.last)/1000);S.last=n;setDots(step);$('#app').innerHTML='<section class="card pop">'+h+'</section>';window.scrollTo(0,0);var f=$('#app h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
+function fb(c,h){var e=$('#fb');e.className='fb '+c;e.innerHTML=h}
+function say(t,d){return'<div class="say beat" style="animation-delay:'+(d||0)+'s">🦉 '+t+'</div>'}
+var K7S='dampingMission:piknik-pecahan:final:v1',K7R='dampingMission:piknik-pecahan:final:hasil:v1';
+var D5=jget(K5R,null),D6=jget(KK,null),SL={dk:['🌟','Sudah dikuasai'],mu:['👍','Mulai memahami'],la:['🔁','Perlu latihan'],be:['🤝','Belum memahami'],bu:['❔','Belum cukup bukti']};
+var STN={A:'Buat semua pesanan sekaligus',B:'Bagi menjadi dua kelompok',C:'Atur ulang sesuai bahan tersedia'};
+function rs(){S={t0:Date.now(),last:Date.now(),sec:0,stage:'story',a:{},refl:['','',''],lock:false,cf:false}}
+function sv(){jset(K7S,S)}
+var RC=[['Tepung','🌾','1 1/4'],['Gula','🍬','3/8'],['Susu','🥛','2/3'],['Mentega','🧈','6/8']];
+function rcp(){return'<div class="ck"><b>🍩 Resep Donat Madu · 1 adonan (cangkir)</b><div class="chips">'+RC.map(function(r){return'<span class="chip">'+r[1]+' '+r[0]+' '+r[2]+'</span>'}).join('')+'</div></div>'}
+/* Membaca dan menilai jawaban pecahan: bentuk setara diterima kecuali soal meminta bentuk tertentu */
+function pf(s){s=String(s==null?'':s).trim().replace(',','.');var m,a,b,c;
+ if(m=s.match(/^(\d{1,4})\s+(\d{1,4})\s*\/\s*(\d{1,4})$/)){a=+m[1];b=+m[2];c=+m[3];if(!c||b>=c)return null;return{f:F(a*c+b,c),k:'m',r:g(b,c)===1}}
+ if(m=s.match(/^(\d{1,5})\s*\/\s*(\d{1,5})$/)){a=+m[1];b=+m[2];if(!b)return null;return{f:F(a,b),k:'f',r:g(a,b)===1}}
+ if(/^\d{1,5}$/.test(s))return{f:F(+s),k:'i',r:true};
+ if(m=s.match(/^(\d{1,4})\.(\d{1,3})$/)){c=Math.pow(10,m[2].length);return{f:F(+m[1]*c+ +m[2],c),k:'d',r:false}}
+ return null}
+function sc(f,v){if(v==null||v==='')return null;if(f.ty==='mc')return f.a==null?null:+v===f.a;if(f.ty!=='fr')return null;
+ var p=pf(v);if(!p||!eqF(p.f,f.a))return false;if(f.simp&&!(p.k!=='d'&&p.r))return false;if(f.imp&&p.k!=='f'&&p.k!=='i')return false;if(f.mix&&p.k!=='m')return false;return true}
+function fd(k,ty,lb,x){x=x||{};x.k=k;x.ty=ty;x.lb=lb;return x}
+var MH='menjumlahkan pembilang dengan pembilang dan penyebut dengan penyebut',MK='mengalikan, bukan membagi';
+var Q=[
+{id:'q1',s:1,t:'Baca resep Donat Madu di atas dengan teliti.',fs:[fd('a','fr','Ada berapa bahan yang takarannya pecahan layak?',{a:F(3)}),fd('b','mc','Takaran mana yang BUKAN pecahan layak?',{o:['1 1/4','3/8','2/3','6/8'],a:0})],sol:'Pecahan layak: pembilang lebih kecil dari penyebut. Gula 3/8, susu 2/3, mentega 6/8 → 3 bahan. Tepung 1 1/4 lebih dari 1 cangkir (bilangan campuran).'},
+{id:'q2',s:1,t:'Bandingkan takaran bahan.',fs:[fd('a','fr','Tulis pecahan yang lebih besar: gula 3/8 atau susu 2/3?',{a:F(2,3)}),fd('b','mc','Mentega 6/8 dan susu 2/3, mana yang lebih banyak?',{o:['Mentega 6/8','Susu 2/3','Sama banyak'],a:0}),fd('c','tx','Tulis cara kamu membandingkannya.')],sol:'Samakan penyebut: 3/8 = 9/24 dan 2/3 = 16/24 → susu lebih banyak. 6/8 = 18/24 dan 2/3 = 16/24 → mentega lebih banyak.'},
+{id:'q3',s:1,t:'Mengubah bentuk pecahan.',fs:[fd('a','fr','Tulis takaran tepung 1 1/4 sebagai pecahan biasa (pembilang lebih besar dari penyebut).',{a:F(5,4),imp:1}),fd('b','fr','Tulis 11/4 sebagai pecahan campuran.',{a:F(11,4),mix:1})],sol:'1 1/4 = (1×4+1)/4 = 5/4. 11/4 = 11 ÷ 4 = 2 sisa 3 → 2 3/4.'},
+{id:'q4',s:1,t:'Sederhanakan pecahan berikut sampai paling sederhana.',fs:[fd('a','fr','Takaran mentega 6/8 =',{a:F(3,4),simp:1}),fd('b','fr','10/15 =',{a:F(2,3),simp:1})],sol:'Bagi pembilang dan penyebut dengan FPB: 6/8 = 3/4 (FPB 2). 10/15 = 2/3 (FPB 5).'},
+{id:'q5',s:2,t:'Bu Sari memesan 6 adonan donat madu.',fs:[fd('a','fr','Berapa cangkir tepung yang diperlukan seluruhnya?',{a:F(15,2)})],sol:'6 × 1 1/4 = 6 × 5/4 = 30/4 = 7 1/2 cangkir.'},
+{id:'q6',s:2,t:'Gula untuk adonan donat 3/8 cangkir, untuk glasir 1/4 cangkir. Lalu, tepung untuk 2 adonan 5/2 cangkir, ditambah 3/4 cangkir untuk taburan.',fs:[fd('a','fr','Berapa cangkir gula seluruhnya?',{a:F(5,8),e:[[F(1,3),MH]]}),fd('b','fr','Berapa cangkir tepung seluruhnya?',{a:F(13,4),e:[[F(4,3),MH]]})],sol:'3/8 + 2/8 = 5/8 cangkir. 10/4 + 3/4 = 13/4 = 3 1/4 cangkir.'},
+{id:'q7',s:2,t:'Toko punya 4 cangkir susu. Susu dipakai untuk membuat 4 adonan donat madu.',fs:[fd('a','fr','Berapa cangkir susu yang terpakai?',{a:F(8,3)}),fd('b','fr','Berapa cangkir susu yang tersisa?',{a:F(4,3)})],sol:'Terpakai 4 × 2/3 = 8/3 = 2 2/3. Sisa 4 − 8/3 = 12/3 − 8/3 = 4/3 = 1 1/3 cangkir.'},
+{id:'q8',s:2,t:'Mentega di dapur ada 3 cangkir. Satu adonan donat memakai mentega sesuai resep.',fs:[fd('a','fr','Berapa adonan yang bisa dibuat dari mentega itu?',{a:F(4),e:[[F(9,4),MK]]})],sol:'3 ÷ 3/4 = 3 × 4/3 = 4 adonan (6/8 sama dengan 3/4).'},
+{id:'q9',s:2,t:'Madu 3/4 cangkir dibagi rata untuk 3 loyang donat.',fs:[fd('a','fr','Berapa cangkir madu di tiap loyang?',{a:F(1,4),e:[[F(9,4),MK]]})],sol:'3/4 ÷ 3 = 3/4 × 1/3 = 1/4 cangkir.'},
+{id:'q10',s:2,t:'Cerita saja: Pak Dedi minta donat versi setengah resep biasa. Ia memesan 3 adonan versi setengah itu.',fs:[fd('a','fr','Berapa cangkir susu yang dibutuhkan seluruhnya?',{a:F(1)})],sol:'Susu satu adonan versi setengah = 1/2 × 2/3 = 1/3. Untuk 3 adonan: 3 × 1/3 = 1 cangkir.'},
+{id:'q11',s:3,t:'Langkah 1.',fs:[fd('a','mc','Setelah pesanan jadi 7 adonan, apa masalah di dapur?',{o:['Semua bahan cukup','Tepung dan mentega kurang','Gula dan susu kurang','Hanya mentega yang kurang'],a:1})],sol:'Tepung 7 × 5/4 = 8 3/4 > 8. Mentega 7 × 3/4 = 5 1/4 > 5. Gula 7 × 3/8 = 2 5/8 ≤ 3 dan susu 7 × 2/3 = 4 2/3 ≤ 5 masih cukup.'},
+{id:'q12',s:3,t:'Langkah 2.',fs:[fd('a','mc','Strategi apa yang kamu pilih?',{o:['Tetap buat 7 adonan, beli bahan yang kurang','Buat adonan sebanyak yang bahannya cukup, sisanya menyusul','Kurangi takaran tiap adonan agar semua cukup'],a:null})],sol:'Beberapa strategi bisa tepat. Penilaiannya pada alasan dan kecocokan dengan hitunganmu.'},
+{id:'q13',s:3,t:'Langkah 3: lakukan perhitungan.',fs:[fd('a','fr','Kekurangan tepung (cangkir) jika membuat 7 adonan',{a:F(3,4)}),fd('b','fr','Kekurangan mentega (cangkir) jika membuat 7 adonan',{a:F(1,4)}),fd('c','fr','Paling banyak berapa adonan penuh yang bisa dibuat dari persediaan?',{a:F(6)})],sol:'35/4 − 8 = 3/4 tepung. 21/4 − 5 = 1/4 mentega. 8 ÷ 5/4 = 6,4; 5 ÷ 3/4 = 6 2/3 → 6 adonan penuh (gula 8, susu 7 1/2 tidak membatasi).'},
+{id:'q14',s:3,t:'Langkah 4: periksa kewajaran.',fs:[fd('a','mc','Perkiraan cepat tepung untuk 7 adonan:',{o:['Kurang dari 5 cangkir','Sedikit lebih dari 7 sampai sekitar 9 cangkir','Lebih dari 15 cangkir'],a:1}),fd('b','mc','Apakah 8 cangkir tepung cukup untuk 7 adonan?',{o:['Cukup','Tidak cukup'],a:1}),fd('c','tx','Tulis pemeriksaanmu: mengapa hasil hitunganmu masuk akal?')],sol:'Satu adonan sedikit lebih dari 1 cangkir, jadi 7 adonan sedikit lebih dari 7 (tepatnya 8 3/4). Karena 8 < 8 3/4, tepung tidak cukup.'},
+{id:'q15',s:3,t:'Langkah 5.',fs:[fd('a','tx','Jelaskan alasanmu memilih strategi itu. Sebutkan angkanya.')],sol:'Alasan yang baik menyebut angka (mis. tepung kurang 3/4, mentega kurang 1/4) dan menghubungkannya dengan strategi yang dipilih.'}];
+var IG=['Tepung','Gula','Susu','Mentega'],R4=[F(3,4),F(1,3),F(1,2),F(1,4)],S4=[7,4,5,2],f16=[fd('p','tx','Produk yang akan dibuat',{h:'Rencana Produksi Pesanan Khusus'}),fd('n','fr','Jumlah pesanan (adonan)',{a:F(10)})];
+IG.forEach(function(n,i){f16.push(fd('r'+i,'fr',n+' per adonan (cangkir)',{a:R4[i],h:i?null:'Resep dasar'}))});
+IG.forEach(function(n,i){f16.push(fd('k'+i,'fr',n+' untuk seluruh pesanan (cangkir)',{a:ml(F(10),R4[i]),h:i?null:'Kebutuhan bahan seluruh pesanan'}))});
+IG.forEach(function(n,i){var d=sb(F(S4[i]),ml(F(10),R4[i]));f16.push(fd('d'+i,'mc',n+': persediaan '+S4[i]+' cangkir. Hasilnya...',{o:['Cukup pas','Ada sisa','Kurang'],a:d.n<0?2:d.n>0?1:0,h:i?null:'Persediaan dan selisih'}));f16.push(fd('m'+i,'fr','Berapa cangkir '+n.toLowerCase()+' yang kurang atau sisa? (tulis 0 jika pas)',{a:F(Math.abs(d.n),d.d)}))});
+f16.push(fd('u','tx','Solusi yang kamu pilih untuk bahan yang kurang',{h:'Solusi dan alasan'}),fd('w','tx','Tulis cara mengerjakan dan alasanmu'));
+Q.push({id:'q16',s:4,t:'Kasus baru: sekolah memesan <b>Kue Sus Vanila</b> sebanyak <b>10 adonan</b>. Resep 1 adonan: tepung 3/4, gula 1/3, susu 1/2, mentega 1/4 cangkir. Persediaan: tepung 7, gula 4, susu 5, mentega 2 cangkir. Susun rencana produksinya dengan perhitunganmu sendiri. Tulis pecahan seperti 3/4, atau 1 1/4 untuk bilangan campuran.',fs:f16,sol:'Kebutuhan: tepung 10 × 3/4 = 7 1/2 (kurang 1/2), gula 10 × 1/3 = 3 1/3 (sisa 2/3), susu 10 × 1/2 = 5 (pas), mentega 10 × 1/4 = 2 1/2 (kurang 1/2). Solusi bisa berbeda asal cocok dengan angka: beli kekurangan, atau kurangi jumlah adonan.'});
+var FM={};Q.forEach(function(q){q.fs.forEach(function(f){f.id=q.id+'.'+f.k;FM[f.id]=f;f.q=q})});
+var TT={1:'Memahami Resep',2:'Menghitung Pesanan',3:'Masalah Tak Terduga',4:'Proyek Mandiri'};
+var INTRO={1:'Ini resep baru dari pelanggan baru. Kerjakan sendiri ya!',2:'Pelanggan memesan beberapa hal. Baca ceritanya dan tentukan sendiri hitunganmu.',3:'Ada masalah tak terduga di dapur!',4:'Kali ini kamu yang menyusun rencana produksinya.'};
+var PRE3='<div class="ck"><b>📞 Telepon dari Pak Budi</b><p>Pak Budi memesan 5 adonan donat madu, lalu menelepon: "Ubah jadi 7 adonan ya!" Persediaan di dapur: tepung 8 cangkir, gula 3 cangkir, susu 5 cangkir, mentega 5 cangkir.</p></div>';
+/* Analisis kemampuan: status hanya dari bukti jawaban */
+var AS=[['A','A · Pemahaman pecahan'],['lay','Pecahan layak',['q1.a','q1.b'],[]],['ban','Membandingkan',['q2.a','q2.b'],['q2.c']],['sed','Menyederhanakan',['q4.a','q4.b'],[]],['ubh','Mengubah pecahan biasa dan campuran',['q3.a','q3.b'],[]],
+['B','B · Operasi hitung'],['+','Penjumlahan',['q6.a','q6.b'],[]],['-','Pengurangan',['q7.b','q13.a','q13.b','q16.m0','q16.m1','q16.m3'],[]],['x','Perkalian',['q5.a','q7.a','q10.a','q16.k0','q16.k1','q16.k2','q16.k3'],[]],['/','Pembagian',['q8.a','q9.a','q13.c'],[]],
+['C','C · Penerapan'],['cer','Memahami soal cerita',['q5.a','q6.a','q7.a','q8.a','q9.a','q10.a'],[]],['opt','Menentukan operasi yang tepat',['q10.a','q11.a','q13.a','q13.c'],[]],['str','Strategi menyusun',['q16.n','q16.r0','q16.r1','q16.r2','q16.r3','q16.k0','q16.k1','q16.k2','q16.k3'],['q16.w']],['bar','Menyelesaikan masalah baru',['q13.a','q13.b','q13.c','q16.d0','q16.d1','q16.d2','q16.d3','q16.m0','q16.m1','q16.m2','q16.m3'],[]],
+['D','D · Penalaran'],['jel','Menjelaskan cara menghitung',['q16.k0','q16.k1','q16.k2','q16.k3'],['q2.c','q16.w']],['wjr','Memeriksa kewajaran jawaban',['q14.a','q14.b'],['q14.c']],['als','Memberi alasan atas keputusan',['q13.a','q13.b','q13.c'],['q15.a','q16.u']]];
+var REC={lay:'Latih mengenali pecahan layak dan campuran memakai benda nyata (kue dipotong, gelas takar).',ban:'Bandingkan dua pecahan dengan menyamakan penyebut, lalu minta anak menjelaskan caranya.',sed:'Latih mencari FPB lalu membagi pembilang dan penyebut.',ubh:'Ubah bilangan campuran ke pecahan biasa dan sebaliknya memakai gambar potongan kue.','+':'Latih menyamakan penyebut sebelum menjumlahkan; ingatkan bahwa penyebut tidak dijumlahkan.','-':'Latih pengurangan dengan penyebut sama lalu penyebut berbeda, termasuk kasus "sisa" dan "kurang".',x:'Latih "sekian kali resep": kalikan pembilang dengan pembilang dan penyebut dengan penyebut.','/':'Latih makna "bagi = berapa kali muat", mis. berapa porsi 3/4 yang muat dalam 3.',cer:'Baca soal cerita bersama; minta anak menggarisbawahi angka dan pertanyaannya.',opt:'Minta anak menyebut dulu mengapa memilih menambah, mengurangi, mengalikan, atau membagi.',str:'Latih menyusun tabel: bahan, resep, jumlah pesanan, kebutuhan, persediaan, selisih.',bar:'Beri masalah dapur baru (pesanan atau bahan berubah) dan biarkan anak memilih strateginya.',jel:'Minta anak menjelaskan langkah dengan kalimat "pertama… lalu… sehingga…".',wjr:'Biasakan perkiraan cepat ("sekitar berapa?") sebelum menghitung, lalu cocokkan hasilnya.',als:'Ajak anak menyebut angka sebagai bukti saat menjelaskan keputusan ("karena … kurang …").'};
+function tl(s){s=String(s||'').trim();if(s.length<12)return 0;return s.length>=40&&/\d/.test(s)&&/(karena|sebab|supaya|agar|jadi|maka|kurang|cukup|sisa)/i.test(s)?2:1}
+function has(v){return v&&v.cur!=null&&v.cur!==''}
+function aspect(d){var n=0,ok=0,fr=0,tn=0,ts=0,t2=0,r,q,x,s;
+ d[2].forEach(function(id){var v=S.a[id];if(!has(v))return;n++;if(sc(FM[id],v.cur)){ok++;if(FM[id].ty!=='mc')fr++}});
+ d[3].forEach(function(id){var v=S.a[id],i=tl(v&&v.cur);if(i){tn++;ts+=i;if(i===2)t2++}});
+ if(n+tn<2)return{s:'bu',n:n+tn,ok:ok,tot:d[2].length};
+ r=d[2].length?ok/d[2].length:null;q=d[3].length?ts/(2*d[3].length):null;x=((r||0)+(q||0))/((r==null?0:1)+(q==null?0:1));
+ s=x>=.8?'dk':x>=.5?'mu':x>=.25?'la':'be';
+ if(s==='dk'&&((d[3].length&&!tn)||fr+t2===0))s='mu';
+ return{s:s,n:n+tn,ok:ok,tot:d[2].length}}
+function comp(){var ok=0,tot=0,ua=0,un=0,ch=0,fx=0,er={},as={},id,f,v,c,p,k,o;
+ for(id in FM){f=FM[id];v=S.a[id];if(v)ch+=v.ch||0;if(!has(v))un++;
+  if(f.ty==='tx'||(f.ty==='mc'&&f.a==null))continue;tot++;if(!has(v)){ua++;continue}
+  c=sc(f,v.cur);if(c){ok++;if(v.ch&&!sc(f,v.first))fx++;continue}
+  if(f.ty==='fr'){p=pf(v.cur);if(p){k=null;if(eqF(p.f,f.a))k='jawaban sudah benar nilainya, tetapi bentuk tulisan belum sesuai permintaan soal';else(f.e||[]).forEach(function(e){if(eqF(p.f,e[0]))k='cara hitung: '+e[1]});if(k)er[k]=(er[k]||0)+1}}}
+ AS.forEach(function(d){if(d.length>2)as[d[0]]=aspect(d)});
+ o=['+','-','x','/'].map(function(z){return as[z].s});var pct=tot?ok/tot:0,cat=null;
+ if(pct>=.85&&o.every(function(s){return s==='dk'})&&as.bar.s==='dk'&&(as.als.s==='dk'||as.als.s==='mu'))cat='Ahli Strategi Dapur';
+ else if(pct>=.65&&o.every(function(s){return s==='dk'||s==='mu'}))cat='Koki Pecahan';
+ else if(tot&&(tot-ua)/tot>=.5)cat='Penjelajah Pecahan';
+ return{ok:ok,tot:tot,ua:ua,un:un,ch:ch,fx:fx,er:er,as:as,pct:pct,cat:cat}}
+var CI={'Ahli Strategi Dapur':'🏆','Koki Pecahan':'👨‍🍳','Penjelajah Pecahan':'🧭'};
+function tx(id){var v=S.a[id];return has(v)?String(v.cur).trim():''}
+function rec(id,val){if(S.lock||!FM[id])return;val=String(val).slice(0,400);var v=S.a[id]||(S.a[id]={first:null,cur:null,ch:0,log:[]});if(val===v.cur||(v.first===null&&val===''))return;
+ if(v.first===null)v.first=val;else{v.ch++;v.log.push({from:v.cur,to:val,at:new Date().toISOString()})}v.cur=val;sv()}
+function collect(){document.querySelectorAll('[data-f]').forEach(function(e){rec(e.dataset.f,e.value)})}
+function fh(f){var v=(S.a[f.id]||{}).cur,h=(f.h?'<p class="rh">'+f.h+'</p>':'')+'<label class="lbl2">'+f.lb+'</label>';
+ if(f.ty==='mc')h+='<div class="opts">'+f.o.map(function(t,j){return'<button class="opt'+(v!=null&&+v===j?' sel':'')+'" data-a="pk" data-v="'+f.id+'|'+j+'">'+t+'</button>'}).join('')+'</div>';
+ else if(f.ty==='tx')h+='<textarea class="ta" rows="3" maxlength="400" data-f="'+f.id+'">'+esc(v||'')+'</textarea>';
+ else h+='<input class="fi" autocomplete="off" inputmode="text" placeholder="mis. 3/4 atau 1 1/4" data-f="'+f.id+'" value="'+esc(v||'')+'">';
+ return h}
+/* Alur */
+var BT=[['✉️','Kak Hoot datang membawa surat penting.','Kamu sudah melewati banyak tantangan di dapur! Kamu sudah belajar pecahan, menghitung bahan, membuat resep, dan mengelola pesanan.'],['🦉','Tapi ada satu tantangan terakhir.','Kali ini kamu akan menghadapi pesanan khusus dari pelanggan yang belum pernah datang ke tokomu.'],['📜','Tak ada contoh jawaban. Tak ada petunjuk langkah demi langkah.','Gunakan semua yang sudah kamu pelajari. Buktikan bahwa kamu benar-benar seorang Koki Cilik!']];
+function story(){S.stage='story';sv();
+ if(bi<BT.length){var b=BT[bi];return show(tag('SURAT TERAKHIR')+'<div class="stage">'+b[0]+'</div>'+say(b[1])+'<p class="center big">'+b[2]+'</p><div class="act"><button class="btn" data-a="bt">Lanjut ›</button></div>',0)}
+ show(tag('MISI 07')+'<h2>GRAND FINAL — MISI KOKI CILIK</h2><div class="center">'+av()+'<span class="lbl">'+esc(P.nickname)+'</span></div>'+say('Siap, '+esc(P.nickname)+'? Ini ujian terakhirmu.')+'<ul class="l"><li>Tidak ada petunjuk dan tidak ada contoh jawaban.</li><li>Kamu boleh memeriksa dan mengubah jawaban sebelum mengunci.</li><li>Jawaban pertama dan jawaban akhirmu dicatat.</li><li>Pembahasan muncul setelah jawaban dikunci.</li></ul>'
+ +(hasP?'':'<p class="chip w">Identitas dari HTML 01 tidak ditemukan di perangkat ini. Kamu bisa menulis namamu untuk sertifikat:</p><input class="fi" id="nm" maxlength="16" placeholder="Nama panggilan">')
+ +'<p class="chip'+(D6&&D6.status==='completed'?'':' w')+'">'+(D6&&D6.status==='completed'?'Data HTML 06 ditemukan.':'Data HTML 06 belum ditemukan; portofolio hanya memuat data yang ada.')+'</p><div class="act"><button class="btn" data-a="st">Mulai Ujian Final</button></div>',0)}
+function sec(n){S.stage='s'+n;sv();
+ show(tag('TANTANGAN FINAL '+n)+'<h2>'+TT[n]+'</h2>'+say(INTRO[n])+'<p class="chip w">Mode ujian: tanpa petunjuk. Jawaban baru diperiksa setelah dikunci.</p>'+(n<4?(n===3?PRE3:rcp()):'')
+ +Q.filter(function(q){return q.s===n}).map(function(q){return'<div class="ck"><p>'+q.t+'</p>'+q.fs.map(fh).join('')+'</div>'}).join('')
+ +'<div class="act"><button class="btn" data-a="'+(n<4?'sn':'rv')+'" data-v="'+(n+1)+'">'+(n<4?'Lanjut ›':'Periksa jawabanku ›')+'</button>'+(n>1?'<button class="link" data-a="sn" data-v="'+(n-1)+'">‹ Kembali</button>':'')+'</div>',n)}
+function dv(f,x){return has({cur:x})?(f.ty==='mc'?f.o[+x]:esc(x)):'<i>belum diisi</i>'}
+function rev(){S.stage='rev';sv();var un=0,h=tag('PERIKSA DULU')+'<h2>Periksa Jawabanmu</h2>'+say('Baca lagi jawabanmu. Mau ubah? Pilih bagian yang ingin diperiksa.');
+ [1,2,3,4].forEach(function(n){h+='<p class="rh">'+n+' · '+TT[n]+'</p>';Q.filter(function(q){return q.s===n}).forEach(function(q){q.fs.forEach(function(f){var v=S.a[f.id];if(!has(v))un++;h+='<div class="pr"><b>'+f.lb+'</b><br>'+dv(f,v&&v.cur)+(v&&v.ch?' <span class="chip w">diubah '+v.ch+'×</span>':'')+'</div>'})});h+='<div class="act"><button class="link" data-a="sn" data-v="'+n+'">Ubah bagian '+n+'</button></div>'});
+ h+=(un?'<p class="chip w">Masih ada <b>'+un+'</b> kolom yang belum diisi.</p>':'')+(S.cf?'<p class="fb q">Setelah dikunci, jawaban tidak bisa diubah lagi. Yakin kunci dengan kolom kosong?</p>':'')+'<div class="act"><button class="btn" data-a="lk">'+(S.cf?'Ya, tetap kunci':'🔒 Kunci jawaban & selesaikan ujian')+'</button></div>';show(h,5)}
+function finish(){var c=comp(),now=new Date().toISOString(),a={},id,v,r;S.lock=true;S.cf=false;S.done=now;
+ for(id in FM){v=S.a[id]||{};a[id]={first:v.first==null?null:v.first,final:v.cur==null?null:v.cur,changes:v.ch||0,ok:sc(FM[id],v.cur)}}
+ r={schema:1,stageId:'07-misi-final-koki-cilik',missionId:'piknik-pecahan',participantCode:P.code,nickname:P.nickname,status:'completed',startedAt:new Date(S.t0).toISOString(),completedAt:now,seconds:Math.round(S.sec),score:{ok:c.ok,total:c.tot,unanswered:c.ua},category:c.cat,aspects:Object.keys(c.as).reduce(function(o,k){o[k]=c.as[k].s;return o},{}),errors:c.er,answers:a,reflection:S.refl,sent:false,sentAt:null,sentToServer:false};
+ RES=r;jset(K7R,r);var q=jget(OB,[]);q.push({type:'final.completed',at:now,missionId:r.missionId,payload:{stageId:r.stageId,participantCode:r.participantCode}});jset(OB,q);sv()}
+function nav(cur){return'<div class="nv">'+[['res','Hasil'],['port','Portofolio'],['cert','Sertifikat'],['lap','Laporan'],['close','Penutup']].map(function(x){return'<button class="'+(x[0]===cur?'on':'')+'" data-a="gp" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function ca(f){if(f.ty==='mc')return f.a==null?'beberapa strategi bisa tepat jika alasannya sesuai angka':f.o[f.a];var x=f.a;return f.imp?x.n+'/'+x.d:fs(x)+(x.d>1&&x.n>x.d?' (= '+x.n+'/'+x.d+')':'')}
+function pbh(){return[1,2,3,4].map(function(n){return'<details><summary>Bagian '+n+' · '+TT[n]+'</summary>'+Q.filter(function(q){return q.s===n}).map(function(q){return'<div class="ck"><p>'+q.t+'</p>'+q.fs.map(function(f){var v=S.a[f.id]||{},c=sc(f,v.cur),fi=v.ch&&v.first!==v.cur?' <small>(jawaban pertama: '+dv(f,v.first)+')</small>':'';
+ return'<div class="pr"><b>'+f.lb+'</b><br>Jawabanmu: '+dv(f,v.cur)+fi+(c===true?' ✅':c===false?' ❌':'')+(c===false?'<br>Jawaban benar: <b class="good">'+ca(f)+'</b>':f.ty==='tx'||f.a==null?'<br><small>Dibaca dan dinilai oleh guru atau orang tua.</small>':'')+'</div>'}).join('')+'<p class="chip">'+q.sol+'</p></div>'}).join('')+'</details>'}).join('')}
+function asr(c){var h='';AS.forEach(function(d){if(d.length===2)h+='<p class="rh">'+d[1]+'</p>';else{var a=c.as[d[0]];h+='<div class="as"><span>'+d[1]+'</span><b>'+SL[a.s][0]+' '+SL[a.s][1]+(a.s==='bu'?'':' <small>('+a.ok+'/'+a.tot+' benar)</small>')+'</b></div>'}});return h}
+function res(){S.stage='res';sv();var c=comp();show(nav('res')+tag('HASIL UJIAN')+'<h2>Hasil Ujian Final</h2><div class="center"><div class="pts">'+c.ok+'/'+c.tot+'</div><p>soal berangka terhitung benar ('+Math.round(c.pct*100)+'%)</p><p class="chip'+(c.cat?'':' w')+'">'+(c.cat?CI[c.cat]+' '+c.cat:'Belum memenuhi kriteria kategori sertifikat')+'</p></div>'
+ +say('Lihat bagian mana yang sudah kuat dan bagian mana yang masih perlu latihan.')+'<p class="rh">Analisis kemampuan</p>'+asr(c)+'<p class="chip w">Status dihitung dari bukti jawaban. Jawaban tertulis hanya dinilai kasar secara otomatis, jadi guru atau orang tua perlu membacanya.</p><p class="rh">Pembahasan</p>'+pbh()+'<div class="act"><button class="btn" data-a="gp" data-v="port">Lihat Portofolio ›</button></div>',6)}
+function port(){S.stage='port';var c=comp(),R0=R||{},ks=Object.keys(R0).filter(function(k){return k!=='participant'}),row=function(a,b){return'<div class="as"><span>'+a+'</span><b>'+b+'</b></div>'},d5=D5&&(D5.shopName||D5.product),d6=D6&&D6.status==='completed',up=[],dn=[];
+ AS.forEach(function(d){if(d.length>2){var s=c.as[d[0]].s;if(s==='dk'||s==='mu')up.push(d[1]);else if(s==='la'||s==='be')dn.push(d[1])}});
+ show(nav('port')+tag('PORTOFOLIO')+'<h2>Portofolio Perjalanan Belajar</h2><div class="center">'+av()+'<span class="lbl">'+esc(P.nickname)+'</span></div>'+say('Ini data yang benar-benar tersimpan di perangkat ini. Yang tidak ada, aku tulis tidak tersedia.')
+ +row('Identitas peserta (HTML 01)',hasP?'tersedia · kode '+esc(P.code):'tidak tersedia')+row('Avatar',hasP?'tersedia':'tidak tersedia (bawaan)')+row('Data kemajuan HTML 01–04',ks.length?'tersimpan: '+esc(ks.slice(0,6).join(', ')):'tidak tersedia')
+ +row('Proyek toko kue (HTML 05)',d5?esc((D5.shopName||'-')+' · '+(D5.product||'-')):'tidak tersedia')+row('Tantangan produksi (HTML 06)',d6?'selesai · '+(D6.points!=null?D6.points+' poin · ':'')+(D6.decision&&STN[D6.decision.ch]?'strategi: '+STN[D6.decision.ch]:'strategi tercatat'):'tidak tersedia / belum selesai')
+ +row('Ujian final (HTML 07)',c.ok+'/'+c.tot+' benar')+row('Proyek mandiri',(Q[Q.length-1].fs.length-Q[Q.length-1].fs.filter(function(f){return!has(S.a[f.id])}).length)+' dari '+Q[Q.length-1].fs.length+' kolom terisi')+row('Hasil misi akhir',c.cat?CI[c.cat]+' '+c.cat:'belum memenuhi kriteria kategori')
+ +'<p class="rh">Kemampuan yang berkembang</p><p>'+(up.length?up.map(esc).join(', '):'Belum cukup bukti.')+'</p><p class="rh">Bagian yang masih perlu latihan</p><p>'+(dn.length?dn.map(esc).join(', '):'Tidak ada yang terdeteksi dari bukti yang ada.')+'</p><div class="act"><button class="btn" data-a="gp" data-v="cert">Lihat Sertifikat ›</button></div>',6)}
+function cert(){S.stage='cert';var c=comp(),dk=[],mu=[],dt=new Date(S.done||Date.now()).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ AS.forEach(function(d){if(d.length>2){var s=c.as[d[0]].s;if(s==='dk')dk.push(d[1]);else if(s==='mu')mu.push(d[1])}});
+ show(nav('cert')+tag('SERTIFIKAT')+'<div id="card" class="cert"><div class="stage">'+(c.cat?CI[c.cat]:'🎖️')+'</div><h2>Sertifikat Koki Cilik</h2><p>diberikan kepada</p><div class="cn">'+esc(P.nickname)+'</div>'+(hasP?'<small>Kode peserta: '+esc(P.code)+'</small>':'')+'<p><b>Petualangan Pecahan — Akademi Koki Cilik</b></p><p>Tanggal penyelesaian: '+dt+'</p><p class="chip'+(c.cat?'':' w')+'">'+(c.cat?'Pencapaian: '+c.cat:'Sertifikat partisipasi (belum memenuhi kriteria kategori)')+'</p><p>Hasil akhir: '+c.ok+' dari '+c.tot+' soal berangka benar ('+Math.round(c.pct*100)+'%)</p>'
+ +'<p class="rh">Kompetensi yang berhasil ditunjukkan</p><p>'+(dk.length?dk.map(esc).join(', '):'Belum ada kompetensi dengan bukti cukup kuat.')+'</p>'+(mu.length?'<p class="rh">Mulai dipahami</p><p>'+mu.map(esc).join(', ')+'</p>':'')+'</div>'
+ +'<div class="ck"><b>Kriteria kategori</b><ul class="l"><li>🧭 Penjelajah Pecahan: mengerjakan minimal separuh soal berangka.</li><li>👨‍🍳 Koki Pecahan: benar ≥ 65% dan keempat operasi minimal "mulai memahami".</li><li>🏆 Ahli Strategi Dapur: benar ≥ 85%, keempat operasi "sudah dikuasai", masalah baru "sudah dikuasai", dan alasan keputusan terisi baik.</li></ul></div><div class="act"><button class="btn" data-a="prn">🖨️ Cetak / Simpan PDF</button><button class="btn" data-a="gp" data-v="lap">Lihat Laporan ›</button></div>',6)}
+function recs(c){var o=[];AS.forEach(function(d){if(d.length>2){var s=c.as[d[0]].s;if(s==='la'||s==='be')o.push(REC[d[0]])}});AS.forEach(function(d){if(d.length>2&&c.as[d[0]].s==='mu'&&o.length<6)o.push('Penguatan: '+REC[d[0]])});if(c.as.bu===undefined&&AS.some(function(d){return d.length>2&&c.as[d[0]].s==='bu'}))o.push('Lengkapi jawaban yang masih kosong agar kemampuan bisa dinilai.');return o.slice(0,6)}
+function lst(c,ss){return AS.filter(function(d){return d.length>2&&ss.indexOf(c.as[d[0]].s)>=0}).map(function(d){return d[1]})}
+function ul(a,e){return a.length?'<ul class="l">'+a.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p>'+e+'</p>'}
+function lap(){S.stage='lap';var c=comp(),r=RES||jget(K7R,null)||{},d6=D6&&D6.status==='completed',er=Object.keys(c.er).map(function(k){return k+' ('+c.er[k]+'×)'}),n16=Q[Q.length-1].fs,st=S.a['q12.a']&&has(S.a['q12.a'])?Q[11].fs[0].o[+S.a['q12.a'].cur]:'',rc=recs(c);
+ var tt=['q2.c','q14.c','q15.a','q16.u','q16.w'].filter(function(i){return tl(tx(i))===2}).length;
+ show(nav('lap')+tag('LAPORAN')+'<h2>Laporan untuk Orang Tua dan Guru</h2><div id="card"><p class="rh">Perjalanan Belajar Anak</p><p><b>'+esc(P.nickname)+'</b>'+(hasP?' · kode '+esc(P.code):'')+'</p>'+ul(['Ujian final HTML 07 diselesaikan.',D5&&(D5.shopName||D5.product)?'Proyek toko kue (HTML 05): '+(D5.shopName||'-')+' · '+(D5.product||'-'):'Data proyek toko kue (HTML 05) tidak tersedia.',d6?'Tantangan produksi (HTML 06) selesai.':'Data tantangan produksi (HTML 06) tidak tersedia.','Rencana produksi pesanan khusus: '+(n16.length-n16.filter(function(f){return!has(S.a[f.id])}).length)+' dari '+n16.length+' kolom terisi.'],'')
+ +'<p class="rh">Kemampuan Matematika</p><b>Sudah dikuasai</b>'+ul(lst(c,['dk']),'Belum ada dengan bukti cukup kuat.')+'<b>Mulai memahami</b>'+ul(lst(c,['mu']),'-')+'<b>Perlu latihan / belum memahami</b>'+ul(lst(c,['la','be']),'Tidak terdeteksi.')+(lst(c,['bu']).length?'<b>Belum cukup bukti</b>'+ul(lst(c,['bu']),''):'')
+ +'<p class="rh">Cara Anak Menyelesaikan Masalah</p>'+ul(['Strategi di masalah tak terduga: '+(st||'belum memilih')+(d6&&D6.decision&&STN[D6.decision.ch]?'; di HTML 06: '+STN[D6.decision.ch]:''),'Kesalahan yang muncul: '+(er.length?er.join('; '):'tidak ada pola yang terdeteksi otomatis'),'Kemampuan menjelaskan: '+tt+' dari 5 jawaban tertulis memuat angka dan alasan (perkiraan otomatis; mohon dibaca langsung)','Menerapkan pecahan: '+SL[c.as.bar.s][1]+' (masalah baru), '+SL[c.as.cer.s][1]+' (soal cerita)','Mengubah jawaban sebelum mengunci: '+c.ch+' kali, '+c.fx+' di antaranya dari salah menjadi benar'],'')
+ +'<p class="rh">Rekomendasi Pendampingan</p>'+ul(rc,'Pertahankan dengan tantangan baru yang lebih bervariasi.')+'<p><small>Laporan ini dibuat dari jawaban nyata di perangkat anak dan tersimpan di perangkat ini saja.</small></p></div>'
+ +(r.sent?'<p class="fb ok">✅ Laporan sudah dikirim ke WhatsApp. Hebat!</p>':'<p class="chip w"><b>Untuk orang tua/wali:</b> tekan tombol di bawah, pilih WhatsApp, lalu pilih kontak penyelenggara <b>'+WAV+'</b> dan tekan kirim di WhatsApp. Laporan baru sampai setelah tombol kirim di WhatsApp ditekan.</p><div class="act"><button class="btn" data-a="pwa">KIRIM LAPORAN MISI FINAL</button></div><div class="fb q" id="cf" hidden><p>Sudah menekan tombol kirim di WhatsApp?</p><div class="act"><button class="btn" data-a="psent">Sudah terkirim</button><button class="link" data-a="pno">Belum</button></div></div>')
+ +'<div class="act"><button class="btn" data-a="prn">🖨️ Cetak / Simpan laporan lengkap</button><button class="btn" data-a="gp" data-v="close">Lanjut ke Penutup ›</button></div>',6)}
+function pmsg(){var c=comp(),L=['Halo, ini Laporan Misi Final Koki Cilik dari '+P.nickname+(hasP?' (kode '+P.code+')':'')+'.','Hasil ujian: '+c.ok+' dari '+c.tot+' soal berangka benar ('+Math.round(c.pct*100)+'%).','Sertifikat: '+(c.cat||'partisipasi (belum memenuhi kriteria kategori)'),'--- Analisis ---'];
+ AS.forEach(function(d){if(d.length>2)L.push('• '+d[1]+': '+SL[c.as[d[0]].s][1])});
+ L.push('--- Proyek & penalaran ---','Produk: '+(tx('q16.p')||'-'),'Alasan strategi: '+(tx('q15.a')||'-').slice(0,150),'Solusi proyek: '+(tx('q16.u')||'-').slice(0,150),'Cara kerja: '+(tx('q16.w')||'-').slice(0,150),'--- Portofolio ---','HTML 05: '+(D5&&(D5.shopName||D5.product)?'tersedia':'tidak tersedia')+'; HTML 06: '+(D6&&D6.status==='completed'?'selesai':'tidak tersedia'),'--- Rekomendasi ---');recs(c).slice(0,3).forEach(function(x){L.push('- '+x)});
+ var t=L.join('\n');return t.length>1800?t.slice(0,1780)+'…\n(Ringkasan. Laporan lengkap bisa dicetak/disimpan dari perangkat anak.)':t}
+function pwa(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(pmsg()),'_blank','noopener');RES.how='wa_manual';$('#cf').hidden=false;$('#cf').scrollIntoView({block:'nearest'})}
+function psent(){var now=new Date().toISOString();RES.sent=true;RES.sentAt=now;jset(K7R,RES);var q=jget(OB,[]);q.push({type:'final.sent_confirmed',at:now,missionId:RES.missionId,payload:{stageId:RES.stageId,participantCode:RES.participantCode,via:RES.how||'wa'}});jset(OB,q);lap()}
+function close(){S.stage='close';sv();var Qs=['Apa hal paling menarik yang kamu pelajari?','Bagian mana yang paling menantang?','Di mana kamu bisa menggunakan pecahan dalam kehidupan sehari-hari?'];
+ show(nav('close')+'<div class="stage"><span>🎉</span><span>🦉</span><span>🏅</span></div><h2>SELAMAT! MISI KOKI CILIK SELESAI</h2>'+say('Kamu berhasil menyelesaikan perjalanan ini!')+say('Kamu datang sebagai anak yang ingin tahu tentang pecahan.',.3)+say('Sekarang kamu sudah belajar menghitung, merencanakan, menyelesaikan masalah, dan membuat keputusan.',.6)+say('Ingat, matematika bukan hanya tentang menemukan jawaban yang benar. Matematika juga membantu kita memahami dan menyelesaikan masalah di dunia nyata.',.9)
+ +'<p class="rh">Refleksi singkat</p>'+Qs.map(function(q,i){return'<label class="lbl2">'+q+'</label><textarea class="ta" rows="2" maxlength="300" data-rf="'+i+'">'+esc(S.refl[i]||'')+'</textarea>'}).join('')+'<p class="chip">Refleksi tersimpan di perangkat ini.</p>',6)}
+var PG={res:res,port:port,cert:cert,lap:lap,close:close};
+var A={bt:function(){bi++;story()},st:function(){var v=$('#nm');if(v&&v.value.trim())P.nickname=v.value.trim().slice(0,16);sec(1)},sn:function(v){collect();S.cf=false;sec(+v)},rv:function(){collect();rev()},
+ pk:function(v){var p=v.split('|');rec(p[0],p[1]);document.querySelectorAll('[data-v^="'+p[0]+'|"]').forEach(function(b){b.classList.toggle('sel',b.dataset.v===v)})},
+ lk:function(){collect();var un=0,id;for(id in FM)if(!has(S.a[id]))un++;if(un&&!S.cf){S.cf=true;return rev()}finish();res()},
+ gp:function(v){PG[v]()},prn:function(){try{window.print()}catch(e){}},pwa:pwa,psent:psent,pno:function(){$('#cf').hidden=true}};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.v)});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset.f)rec(t.dataset.f,t.value);else if(t.dataset.rf!=null){S.refl[+t.dataset.rf]=t.value.slice(0,300);sv();if(S.lock){RES=jget(K7R,RES)||RES;RES.reflection=S.refl;jset(K7R,RES)}}});
+var sv0=jget(K7S,null),dn=jget(K7R,null);
+if(dn&&dn.status==='completed'&&sv0&&sv0.lock){S=sv0;S.last=Date.now();RES=dn;(PG[S.stage]||res)()}
+else if(sv0&&sv0.stage&&sv0.stage!=='story'&&!sv0.lock){S=sv0;S.last=Date.now();sv0.stage==='rev'?rev():sec(+sv0.stage.slice(1)||1)}
+else{rs();story()}
+})();
+</script>
+</body>
+</html>
